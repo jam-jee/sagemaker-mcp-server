@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sagemaker-mcp-server"
+version = "0.1.0"
+description = "A standalone, general-purpose MCP server exposing all SageMaker APIs to AI agents"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+dependencies = [
+    "boto3",
+    "botocore",
+    "pydantic>=2.0.0",
+    "mcp>=1.0.0",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "hypothesis>=6.0.0",
+    "pytest-asyncio>=0.21.0",
+]
+
+[project.scripts]
+sagemaker-mcp-server = "sagemaker_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

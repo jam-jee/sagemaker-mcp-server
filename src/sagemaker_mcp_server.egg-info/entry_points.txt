@@ -1,0 +1,2 @@
+[console_scripts]
+sagemaker-mcp-server = sagemaker_mcp.server:main
